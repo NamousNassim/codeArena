@@ -9,9 +9,10 @@ interface problemes
 }
 
 async function getProblemes(): Promise<problemes[]> {
-  const res = await fetch('http://localhost:8080/api/problemes', {
-    cache: 'no-store', // Use 'force-cache' or { next: { revalidate: 60 } } for caching
-  });
+
+  const apiUrl = process.env.API_URL ?? "http://localhost:8080";
+
+const res = await fetch(`${apiUrl}/api/problemes`, { cache: "no-store" });
 
   if (!res.ok) {
     throw new Error(`Failed to fetch users: ${res.status}`);

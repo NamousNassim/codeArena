@@ -28,5 +28,15 @@ services:
     depends_on:
       db: 
         condition: service_healthy
+  frontend:
+    image: codearena-frontend
+    container_name: codearena-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      API_URL : http://backend:8080
+    depends_on:
+      backend:
+        condition: service_started
 volumes:
   pgdata:
