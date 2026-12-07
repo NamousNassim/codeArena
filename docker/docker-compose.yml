@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:18
+    container_name: codearena-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: colonel
+      POSTGRES_DB: codearena-db
+    ports:
+      - "5432:5432"
+    shm_size: 256mb
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  pgdata:
