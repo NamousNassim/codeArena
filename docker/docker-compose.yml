@@ -38,5 +38,29 @@ services:
     depends_on:
       backend:
         condition: service_started
+
+  keycloak:
+      image: quay.io/keycloak/keycloak:26.3
+      container_name: keycloak-dev
+      command: start-dev
+      environment:
+      # Database connection (uses your existing postgres service name)
+        KC_DB: postgres
+        KC_DB_URL: jdbc:postgresql://db:5432/keycloak
+        KC_DB_USERNAME: admin
+        KC_DB_PASSWORD: colonel
+
+      # Admin console credentials
+        KC_BOOTSTRAP_ADMIN_USERNAME: admin
+        KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+
+      # Localhost URL settings
+        KC_HOSTNAME: http://localhost:8081
+      ports:
+        - "127.0.0.1:8081:8080"
+      depends_on:
+        db:
+          condition: service_healthy
+
 volumes:
   pgdata:
